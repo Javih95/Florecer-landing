@@ -6,7 +6,7 @@
 body {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  background-color: #f8f9fa;
+  background-color: #899389;
   color: #222;
 }
 
@@ -15,6 +15,7 @@ section {
 }
 
 h2 {
+  margin-top: 0px;
   font-size: 34px;
   font-weight: 600;
   margin-bottom: 20px;
@@ -26,6 +27,8 @@ p {
 }
 
 /* NAVBAR BASE */
+
+
 .navbar {
   position: sticky;
   top: 0;
@@ -35,35 +38,43 @@ p {
   justify-content: space-between;
   align-items: center;
 
-  padding: 15px 50px;
-  background: rgba(255, 255, 255, 0.85);
+  padding: 0px 10px;
+  background: rgba(255, 255, 255, 0.123);
   backdrop-filter: blur(10px);
 
   border-bottom: 1px solid rgba(0,0,0,0.05);
 }
-
 /* LOGO */
 .logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #2e7d32;
-  letter-spacing: 1px;
+display: flex;
+  align-items: center;
 }
-
+.logo-image {
+  /* Ajusta la altura para que encaje bien en tu navbar */
+  height: 40px; /* Prueba con valores entre 30px y 50px */
+  width: auto; /* Mantiene la proporción de la imagen */
+  
+  /* Si tu PNG tiene poco espacio alrededor, puedes darle un margen */
+  /* margin-right: 10px; */ 
+}
+.logo-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #2e7d32;
+  margin-left: 10px; /* Espacio entre el logo y el texto */
+}
 /* LINKS */
 .nav-links {
   display: flex;
   list-style: none;
   gap: 30px;
 }
-
 .nav-links li {
   position: relative;
   cursor: pointer;
   font-weight: 500;
   transition: color 0.3s ease;
 }
-
 /* Hover con subrayado animado */
 .nav-links li::after {
   content: "";
@@ -77,15 +88,16 @@ p {
 
   transition: width 0.3s ease;
 }
-
 .nav-links li:hover {
   color: #2e7d32;
 }
-
 .nav-links li:hover::after {
   width: 100%;
 }
-
+.nav-links a {
+  color: inherit;
+  text-decoration: none;
+}
 /* BOTÓN CTA */
 .nav-btn {
   background: linear-gradient(135deg, #66bb6a, #2e7d32);
@@ -99,17 +111,19 @@ p {
 
   transition: all 0.3s ease;
 }
-
 .nav-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
 }
 
+
 /* HERO */
+
+
 .hero {
-  height: 90vh;
+  height: 100vh;
   background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-              url("https://images.unsplash.com/photo-1597262975002-c5c3b14bbd62");
+              url("./assets/imagenes/CamionBandera.png");
 
   background-size: cover;
   background-position: center;
@@ -118,16 +132,17 @@ p {
   align-items: center;
   padding: 0 80px;
   color: white;
+  overflow: hidden;
 }
-
 /* CONTENIDO */
 .hero-content {
   max-width: 650px;
   animation: fadeUp 1s ease;
+  margin-top: 0;
 }
-
 /* TAG */
 .hero-tag {
+  margin-top: 0;
   display: inline-block;
   background: rgba(102, 187, 106, 0.2);
   color: #a5d6a7;
@@ -136,28 +151,25 @@ p {
   font-size: 14px;
   margin-bottom: 15px;
 }
-
 /* TITULO */
 .hero h2 {
+  margin-top: 0;
   font-size: 52px;
   font-weight: 700;
   line-height: 1.2;
 }
-
 /* TEXTO */
 .hero p {
   margin: 20px 0;
   font-size: 18px;
   color: #e0e0e0;
 }
-
 /* BOTONES */
 .hero-buttons {
   display: flex;
   gap: 15px;
   margin-top: 20px;
 }
-
 /* BOTON PRINCIPAL */
 .btn-primary {
   background: linear-gradient(135deg, #66bb6a, #2e7d32);
@@ -169,12 +181,10 @@ p {
   cursor: pointer;
   transition: 0.3s;
 }
-
 .btn-primary:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(46, 125, 50, 0.4);
 }
-
 /* BOTON SECUNDARIO */
 .btn-secondary {
   background: transparent;
@@ -185,12 +195,10 @@ p {
   cursor: pointer;
   transition: 0.3s;
 }
-
 .btn-secondary:hover {
   background: white;
   color: #2e7d32;
 }
-
 /* ANIMACION */
 @keyframes fadeUp {
   from {
@@ -217,27 +225,43 @@ p {
   z-index: 1000;
 }
 
+
 /* ABOUT */
+
+
 .about {
   padding: 80px 60px;
   background: linear-gradient(to bottom, #f1f8e9, #ffffff);
+  display: flex;
+  flex-direction: column; /* Cambiamos a columna para que el span suba */
+  align-items: center;    /* Centra el span y el contenedor horizontalmente */
+  gap: 40px;              /* Espacio entre el span y el resto del contenido */
 }
-
-/* CONTENEDOR */
+/* El span ahora se centrará automáticamente por el align-items del padre */
+.section-tag {
+  display: inline-block;
+  background: rgba(46, 125, 50, 0.1);
+  color: #2e7d32;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+/* CONTENEDOR (Lo que va debajo del span) */
 .about-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 60px;
   flex-wrap: wrap;
+  width: 100%;
+  max-width: 1200px; /* Evita que se estire demasiado en pantallas grandes */
 }
-
 /* TEXTO */
 .about-text {
   flex: 1;
   max-width: 550px;
 }
-
 .section-tag {
   display: inline-block;
   background: rgba(102, 187, 106, 0.2);
@@ -247,19 +271,16 @@ p {
   font-size: 14px;
   margin-bottom: 15px;
 }
-
 .about h2 {
   font-size: 36px;
   margin-bottom: 20px;
   color: #1b5e20;
 }
-
 .about p {
   font-size: 16px;
   color: #555;
   margin-bottom: 15px;
 }
-
 /* STATS */
 .about-stats {
   flex: 1;
@@ -268,7 +289,6 @@ p {
   justify-content: center;
   flex-wrap: wrap;
 }
-
 /* TARJETAS */
 .stat-card {
   background: white;
@@ -280,18 +300,15 @@ p {
   box-shadow: 0 10px 25px rgba(0,0,0,0.08);
   transition: 0.3s;
 }
-
 .stat-card:hover {
   transform: translateY(-5px);
 }
-
 /* NUMEROS */
 .stat-card h3 {
   font-size: 32px;
   color: #2e7d32;
   margin-bottom: 5px;
 }
-
 .stat-card p {
   font-size: 14px;
   color: #666;
@@ -302,91 +319,183 @@ p {
 .about a:active {
   text-decoration: none;
 }
-/* SERVICES */
+
+
+/* SERVICES SECTION */
+
+
 .services {
   padding: 80px 60px;
-  text-align: center;
-  background: #ffffff;
-}
+  background: linear-gradient(to top, #f1f8e9, #ffffff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
-/* TITULO */
+}
 .services h2 {
   font-size: 36px;
   margin-bottom: 40px;
   color: #1b5e20;
+  text-align: left;
 }
-
-/* GRID */
 .services-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 25px;
+  width: 100%;
 }
-
-/* CARD */
+/* CARD BASE */
 .service-card {
   background: white;
   padding: 30px 20px;
   border-radius: 18px;
   text-align: left;
-
   box-shadow: 0 10px 25px rgba(0,0,0,0.06);
-  transition: 0.3s;
-
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  cursor: pointer;
+  z-index: 1;
 }
-
-/* EFECTO HOVER */
-.service-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+/* PSEUDO-ELEMENTO PARA EL FONDO ANIMADO */
+.service-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.20; /* Muy sutil */
+  z-index: -1;
+  transition: opacity 0.5s ease;
 }
-
-/* LINEA DECORATIVA */
+.service-card:hover::after,
+.service-card.active::after {
+  opacity: 0.05; /* Se nota un poco más al interactuar */
+}
+/* ESTADO ACTIVO */
+.service-card.active {
+  background: #f9fdf9;
+  box-shadow: 0 15px 40px rgba(46, 125, 50, 0.15);
+}
 .service-card::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-
-  width: 100%;
-  height: 4px;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
   background: linear-gradient(90deg, #66bb6a, #2e7d32);
 }
-
-/* ICONO */
-.icon {
-  font-size: 30px;
-  margin-bottom: 15px;
-}
-
-/* TITULO CARD */
+.icon { font-size: 32px; margin-bottom: 15px; }
 .service-card h3 {
   font-size: 20px;
   margin-bottom: 10px;
   color: #2e7d32;
+  padding-right: 25px;
 }
-
-/* TEXTO */
 .service-card p {
   font-size: 14px;
   color: #555;
+  line-height: 1.5;
 }
+/* CONTENIDO EXTRA */
+.extra-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+.service-card.active .extra-content {
+  max-height: 500px;
+  opacity: 1;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dotted #ccc;
+}
+.close-hint {
+  font-size: 11px;
+  color: #2e7d32;
+  font-weight: 600;
+  margin-top: 10px;
+  display: block;
+}
+.expand-icon {
+  position: absolute;
+  top: 30px; right: 20px;
+  font-size: 22px;
+  color: #2e7d32;
+  font-weight: bold;
+}
+/* --- ANIMACIONES DE FONDO --- */
+/* Solo debes cambiar las URLs por tus fotos locales */
+.card-0::after { animation: slideBg0 18s infinite; } /* Hidrogruas */
+.card-1::after { animation: slideBg1 18s infinite; } /* Poda */
+.card-2::after { animation: slideBg2 16s infinite; } /* Extracción de raíces */
+.card-3::after { animation: slideBg3 16s infinite; } /* Espacios verdes */
+.card-4::after { animation: slideBg4 16s infinite; } /* Jardines verticales */
+.card-5::after { animation: slideBg5 16s infinite; } /* Lagunas y estanques*/
+.card-6::after { animation: slideBg6 16s infinite; } /* Lye */
+.card-7::after { animation: slideBg7 16s infinite; } /* Desmalezado */
+.card-8::after { animation: slideBg8 16s infinite; } /* Gr
+/* Repite para el resto si quieres fotos diferentes */
+
+@keyframes slideBg0 {
+  0%, 33% { background-image: url("../src/assets/imagenes/grua.png"); }
+  33%, 58% { background-image: url("../src/assets/imagenes/gruachica.png"); }
+  58%,100% { background-image: url("../src/assets/imagenes/gruaroja.png"); }
+}
+@keyframes slideBg1 {
+  0%, 33% { background-image: url("../src/assets/imagenes/PODA1.png"); }
+  33%, 58% { background-image: url("../src/assets/imagenes/PODA2.png"); }
+  58%,100% { background-image: url("../src/assets/imagenes/PODA3.png"); }
+}
+@keyframes slideBg2 {
+  0%, 100% { background-image: url('../src/assets/imagenes/raices1.png'); }
+  50% { background-image: url('../src/assets/imagenes/raices2.png'); }
+}
+@keyframes slideBg3 {
+  0%, 100% { background-image: url('../src/assets/imagenes/EV1.png'); }
+  50% { background-image: url('../src/assets/imagenes/EV2.png'); }
+}
+@keyframes slideBg4 {
+  0%, 100% { background-image: url('../src/assets/imagenes/jv1.png'); }
+  50% { background-image: url('../src/assets/imagenes/jv2.png'); }
+}
+@keyframes slideBg5 {
+  0%, 100% { background-image: url('../src/assets/imagenes/lye1.png'); }
+  50% { background-image: url('../src/assets/imagenes/lye2.png'); }
+}
+@keyframes slideBg6 {
+  0%, 100% { background-image: url('../src/assets/imagenes/dm1.png'); }
+  50% { background-image: url('../src/assets/imagenes/dm2.png'); }
+}
+@keyframes slideBg7 {
+  0%, 100% { background-image: url('../src/assets/imagenes/gr1.png'); }
+  50% { background-image: url('../src/assets/imagenes/gr2.png'); }
+}
+@keyframes slideBg8 {
+  0%, 100% { background-image: url('../src/assets/imagenes/sr1.png'); }
+  50% { background-image: url('../src/assets/imagenes/sr2.png'); }
+}
+/* Default para las demás si no tienen fotos específicas */
+.service-card:not(.card-0):not(.card-1)::after {
+  background-image: url('../assets/imagenes/fondo-generico.jpg');
+}
+
+
 /* EQUIPMENT */
+
+
 .equipment {
   padding: 80px 60px;
   text-align: center;
   background: linear-gradient(to bottom, #f5f5f5, #ffffff);
 }
-
 /* TITULO */
 .equipment h2 {
   font-size: 36px;
   margin-bottom: 15px;
   color: #1b5e20;
 }
-
 /* INTRO */
 .equipment-intro {
   max-width: 650px;
@@ -394,65 +503,89 @@ p {
   color: #555;
   font-size: 16px;
 }
-
 /* GRID */
 .equipment-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 25px;
+  /* Forzamos 2 columnas iguales en pantallas grandes */
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 30px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
 }
-
-/* CARD */
+/* CARD ACTUALIZADA */
 .equipment-card {
   background: white;
-  padding: 30px 20px;
   border-radius: 18px;
-
+  padding: 0; 
   box-shadow: 0 10px 25px rgba(0,0,0,0.06);
-  transition: 0.3s;
-
+  transition: all 0.3s ease;
   text-align: left;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
-
 /* EFECTO HOVER */
 .equipment-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 15px 35px rgba(0,0,0,0.1);
 }
-
 /* BORDE LATERAL */
 .equipment-card::before {
   content: "";
   position: absolute;
   left: 0;
   top: 0;
-
   width: 5px;
   height: 100%;
   background: linear-gradient(#66bb6a, #2e7d32);
+  z-index: 2; /* Para que esté por encima de la foto si hay colisión */
 }
-
-/* ICONO */
+/* NUEVO CONTENEDOR DE FOTO */
+.equipment-card-photo {
+  width: 100%;
+  height: 400px; /* Aumentamos la altura para que luzcan las fotos altas */
+  background: #f0f0f0; /* Fondo gris suave por si la foto no cubre todo el ancho */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.equipment-card-photo img {
+  width: 100%;
+  height: 100%;
+  /* 'cover' centrará la foto, si quieres que NO se corte nada usa 'contain' 
+     pero 'cover' suele verse mejor en cards. Ajustamos posición al centro. */
+  object-fit: contain; 
+  object-position: center; 
+  transition: transform 0.4s ease;
+}
+.equipment-card:hover .equipment-card-photo img {
+  transform: scale(1.03);
+}
+/* CONTENIDO DE TEXTO */
 .equipment-icon {
   font-size: 28px;
-  margin-bottom: 10px;
+  margin: 20px 25px 5px 25px;
 }
-
-/* TITULO */
 .equipment-card h3 {
-  font-size: 20px;
-  color: #2e7d32;
-  margin-bottom: 10px;
+  font-size: 22px;
+  color: #1b5e20;
+  margin: 20px 25px 15px 25px;
+  line-height: 1.2;
+  text-align: center;
+}
+.equipment-card p {
+  font-size: 15px;
+  color: #555;
+  margin: 0 25px 30px 25px;
+  line-height: 1.6;
 }
 
-/* TEXTO */
-.equipment-card p {
-  font-size: 14px;
-  color: #555;
-}
 /* CTA */
+
+
 .cta {
   padding: 80px 20px;
   text-align: center;
@@ -462,7 +595,6 @@ p {
   color: white;
   overflow: hidden;
 }
-
 /* EFECTO DE FONDO (ondas suaves) */
 .cta::before {
   content: "";
@@ -476,7 +608,6 @@ p {
   background-size: 40px 40px;
   animation: moveBg 20s linear infinite;
 }
-
 /* CONTENIDO */
 .cta-content {
   position: relative;
@@ -484,7 +615,6 @@ p {
   max-width: 600px;
   margin: auto;
 }
-
 /* TAG */
 .cta-tag {
   display: inline-block;
@@ -494,20 +624,17 @@ p {
   font-size: 13px;
   margin-bottom: 15px;
 }
-
 /* TITULO */
 .cta h2 {
   font-size: 34px;
   margin-bottom: 15px;
 }
-
 /* TEXTO */
 .cta p {
   font-size: 16px;
   color: #e0e0e0;
   margin-bottom: 25px;
 }
-
 /* BOTON */
 .cta-button {
   background: #25D366;
@@ -515,21 +642,17 @@ p {
   border: none;
   padding: 16px 30px;
   border-radius: 30px;
-
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-
   transition: 0.3s;
 }
-
 /* HOVER */
 .cta-button:hover {
   background: #1ebe5d;
   transform: scale(1.05);
   box-shadow: 0 10px 25px rgba(0,0,0,0.2);
 }
-
 /* TEXTO EXTRA */
 .cta-extra {
   display: block;
@@ -537,7 +660,6 @@ p {
   font-size: 13px;
   color: #c8e6c9;
 }
-
 /* ANIMACION FONDO */
 @keyframes moveBg {
   from {
@@ -548,26 +670,26 @@ p {
   }
 }
 
+
 /* CONTACT */
+
+
 .contact {
   padding: 80px 20px;
   text-align: center;
   background: #ffffff;
 }
-
 /* TITULO */
 .contact h2 {
   font-size: 34px;
   margin-bottom: 10px;
   color: #1b5e20;
 }
-
 /* INTRO */
 .contact-intro {
   color: #555;
   margin-bottom: 40px;
 }
-
 /* GRID */
 .contact-container {
   display: flex;
@@ -576,7 +698,6 @@ p {
   margin-bottom: 40px;
   flex-wrap: wrap;
 }
-
 /* CARD */
 .contact-item {
   background: #f9f9f9;
@@ -588,35 +709,29 @@ p {
   word-break: break-word;
   overflow-wrap: break-word; 
 }
-
 .contact-item:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 25px rgba(0,0,0,0.08);
 }
-
 /* ICONO */
 .contact-icon {
   font-size: 28px;
   margin-bottom: 10px;
 }
-
 /* TITULO */
 .contact-item h3 {
   color: #2e7d32;
   margin-bottom: 8px;
 }
-
 /* LINKS */
 .contact-item a {
   color: #333;
   text-decoration: none;
   font-size: 14px;
 }
-
 .contact-item a:hover {
   color: #2e7d32;
 }
-
 /* BOTON */
 .contact-button {
   background: linear-gradient(135deg, #66bb6a, #2e7d32);
@@ -629,26 +744,27 @@ p {
   cursor: pointer;
   transition: 0.3s;
 }
-
 .contact-button:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 25px rgba(46, 125, 50, 0.4);
 }
+
+
 /* =========================
    GALLERY
 ========================= */
+
+
 .gallery {
   text-align: center;
   background: #ffffff;
 }
-
 .gallery-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 25px;
   margin-top: 40px;
 }
-
 .gallery-item {
   position: relative;
   overflow: hidden;
@@ -656,18 +772,15 @@ p {
   cursor: pointer;
   box-shadow: 0 10px 25px rgba(0,0,0,0.08);
 }
-
 .gallery-item img {
   width: 100%;
   height: 240px;
   object-fit: cover;
   transition: transform 0.4s ease;
 }
-
 .gallery-item:hover img {
   transform: scale(1.1);
 }
-
 /* Overlay */
 .gallery-overlay {
   position: absolute;
@@ -682,63 +795,73 @@ p {
   opacity: 0;
   transition: opacity 0.3s ease;
 }
-
 .gallery-item:hover .gallery-overlay {
   opacity: 1;
 }
-
 .gallery-overlay p {
   font-size: 18px;
   font-weight: 600;
 }
+
+
 /* =========================
-   CLIENTS
+    CLIENTS
 ========================= */
+
+
 .clients {
   padding: 80px 20px;
   text-align: center;
   background: linear-gradient(to bottom, #ffffff, #f1f8e9);
 }
-
 .clients-intro {
   max-width: 600px;
   margin: 10px auto 40px auto;
-  color: #555;
-}
 
+}
 /* GRID */
 .clients-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  /* Reducimos un poco el minmax para que quepan más logos por fila */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
 }
-
-/* CARD */
+/* CARD PARA LOGO */
 .client-card {
   background: white;
-  padding: 25px;
+  padding: 20px;
   border-radius: 16px;
-
-  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
-  transition: 0.3s;
-
+  height: 120px; /* Un poco más de altura para logos verticales */
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+  overflow: hidden;
 }
-
+/* ESTiLO DEL LOGO (IMAGEN) */
+.client-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; /* Evita que el logo se estire o deforme */
+  opacity: 0.6;
+  transition: all 0.4s ease;
+}
 /* HOVER */
 .client-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  background-color: #ffffff;
+}
+.client-card:hover .client-logo {
+  filter: grayscale(0%); /* El logo recupera sus colores originales */
+  opacity: 1;
+  transform: scale(1.05); /* Pequeño zoom suave */
 }
 
-/* TEXTO */
-.client-card p {
-  font-weight: 500;
-  color: #2e7d32;
-}
+
 /* FOOTER */
 .footer {
   background: #0f1f18;

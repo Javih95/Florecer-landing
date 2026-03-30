@@ -1,28 +1,37 @@
+// 1. Importamos todas las imágenes
+import fotoPoda from "../assets/imagenes/PODA3.png";
+import fotoRaices from "../assets/imagenes/raices1.png";
+import fotoGrua from "../assets/imagenes/gruaroja.png";
+import fotoEspacios from "../assets/imagenes/EV1.png";
+import fotoGrama from "../assets/imagenes/gr2.png";
+import fotoLaguna from "../assets/imagenes/lye1.png";
+
 export default function Gallery() {
+  // 2. Usamos las variables importadas en el array
   const works = [
     {
       title: "Poda en altura",
-      img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6",
+      img: fotoPoda,
     },
     {
       title: "Extracción de raíces",
-      img: "https://images.unsplash.com/photo-1599059813005-11265ba4b4ce",
+      img: fotoRaices,
     },
     {
       title: "Trabajos con hidrogrúa",
-      img: "https://images.unsplash.com/photo-1570129477492-45c003edd2be",
+      img: fotoGrua,
     },
     {
       title: "Mantenimiento de espacios verdes",
-      img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6",
+      img: fotoEspacios,
     },
     {
-      title: "Tala controlada",
-      img: "https://images.unsplash.com/photo-1519331379826-f10be5486c6f",
+      title: "Grama bahiana",
+      img: fotoGrama,
     },
     {
-      title: "Limpieza de terrenos",
-      img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+      title: "Lagunas y estanques",
+      img: fotoLaguna,
     },
   ];
 

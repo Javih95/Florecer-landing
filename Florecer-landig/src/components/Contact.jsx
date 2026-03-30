@@ -5,7 +5,7 @@ export default function Contact() {
   const link = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <section className="contact">
+    <section className="contact" id="contacto">
       <span className="section-tag">📞 Contacto</span>
 
       <h2>Estamos listos para ayudarte</h2>

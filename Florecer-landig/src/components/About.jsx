@@ -1,11 +1,13 @@
 export default function About() {
   return (
     <section className="about">
-      <div className="about-container">
+       <span className="section-tag">🌱 Nosotros</span>
+             <div className="about-container">
 
         {/* TEXTO */}
+       
         <div className="about-text">
-          <span className="section-tag">🌱 Nosotros</span>
+          
 
           <h2>Somos una empresa familiar con 15 años de experiencia en brindar servicios al sector
             publico y privado

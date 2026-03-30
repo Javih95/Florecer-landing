@@ -4,10 +4,8 @@ export default function Hero() {
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <section className="hero">
+    <section className="hero" id="hero">
       <div className="hero-content">
-        <span className="hero-tag">🌱 Servicios ambientales</span>
-
         <h2>
           Cuidamos y transformamos espacios verdes
         </h2>
